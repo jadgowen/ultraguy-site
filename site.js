@@ -32,7 +32,7 @@ function drawCity(t, dt) {
   solid.style.setProperty('--r', `${look.r.toFixed(1)}px`);
 }
 
-// --- Things that come in with the scroll: the trailer unfolds, the sketch gets its ink ---
+// --- The trailer unfolds as it's scrolled to ---
 const trailer = $('.trailer'), sheet = $('.sheet'), under = $('#underdrawn h2'), hand = $('.hand');
 /** How far into the window it's come: 0 its top's at the bottom edge, 1 it's `full` of the way up. */
 const arrived = (e, full) => clamp((innerHeight - e.top) / (innerHeight * full));
@@ -42,9 +42,19 @@ function scrolled() {
   // (measured from the sections, which don't turn as the trailer does)
   const mid = (el) => { const s = el.closest('section').getBoundingClientRect(); return { top: s.top + (s.height - el.offsetHeight) / 2 }; };
   trailer.style.setProperty('--in', (1 - (1 - clamp(arrived(mid(trailer), 0.6))) ** 2).toFixed(3));
-  const ink = clamp((arrived(sheet.getBoundingClientRect(), 0.72) - 0.2) / 0.8);
+}
+
+// --- Underdrawn: a pencil sketch till it's well in view, and a moment after; then it's inked, in its own time.
+// (Gone right off the screen, it's a sketch again for the next look) ---
+const INK = { wait: 0.9, takes: 3.2 };
+let inking = 0;
+function drawInk(dt) {
+  const b = sheet.getBoundingClientRect(), mid = (b.top + b.bottom) / 2 / innerHeight;
+  if (b.bottom < 0 || b.top > innerHeight) inking = 0;
+  else if (inking > 0 || (mid > 0.1 && mid < 0.62)) inking += dt;
+  const k = clamp((inking - INK.wait) / INK.takes), ink = k * k * (3 - 2 * k);
   sheet.style.setProperty('--in', ink.toFixed(3));
-  under.style.setProperty('--cross', ink > 0.75 ? 1 : 0);
+  under.style.setProperty('--cross', k > 0.85 ? 1 : 0);
 }
 
 // --- Double Sided: the hand's dealt, and each card turns over ---
@@ -122,6 +132,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (scrollY < header.offsetHeight) drawCity(now, dt);
   run.frame(dt);
+  drawInk(dt);
   if (moving) asked = requestAnimationFrame(frame);
 }
 const motion = $('#motion');
