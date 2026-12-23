@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultraguy</title>
+<meta name="description" content="Four games about one orange robot. Play Ultraguy, Ultraguy 3D, Underdrawn and Double Sided free in your browser.">
+<meta property="og:title" content="Ultraguy">
+<meta property="og:description" content="Four games about one orange robot, free in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ultraguy.net/">
+<meta property="og:image" content="https://ultraguy.net/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ultraguy.net/">
+<meta name="theme-color" content="#2b1838">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b1838'/%3E%3Cpath d='M7 8h18v9q0 9-9 9t-9-9z' fill='%23f28c28'/%3E%3Cpath d='M9 13h14v4H9z' fill='%235ef0c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Kanit:ital,wght@0,400;0,600;1,800&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:#2b1838;color:#fff;font:400 18px/1.55 Kanit,"Avenir Next",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible{outline:3px solid #5ef0c8;outline-offset:4px}
+
+header{position:relative;min-height:min(92svh,860px);display:flex;flex-direction:column;overflow:hidden}
+header>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 60%}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d1030e0,#1d103080 42%,#1d103000 62%)}
+nav,.lead{position:relative;z-index:1;padding-inline:max(5vw,20px)}
+nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:14px}
+nav a{padding:10px 0;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lead{margin-block:auto;padding-block:24px 64px}
+h1{margin:0}
+h1 img{width:min(620px,48vw)}
+.lead p{max-width:24em;margin:20px 0 28px;font-size:clamp(19px,1.7vw,24px);line-height:1.4}
+
+.play{display:inline-block;padding:13px 30px;border-radius:8px;background:var(--b,#f28c28);color:var(--t,#1d1030);font-weight:600;font-size:19px;text-decoration:none}
+.play:hover{filter:brightness(1.1)}
+
+section{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center;padding:clamp(48px,7vw,104px) max(5vw,20px)}
+section>a img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+section:nth-of-type(even)>a{order:2}
+section:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+h2{margin:0 0 14px;font:italic 800 clamp(38px,4.2vw,60px)/1 Kanit,"Avenir Next",sans-serif;text-wrap:balance}
+section p{margin:0 0 14px;max-width:34em}
+section .how{font-size:16px;margin-bottom:26px}
+
+#ultraguy{background:#9fd3ef;color:#14233a;--b:#14233a;--t:#fff}
+#ultraguy h2{font:600 clamp(44px,5vw,72px)/1 "Pixelify Sans",monospace}
+#ultraguy img{image-rendering:pixelated}
+#ultraguy3d{background:#6b2f63;--b:#ffc93c}
+#underdrawn{background:#17151c;color:#e6dcc4;--b:#e6dcc4;--t:#17151c;font-family:"IM Fell English",Georgia,serif;font-size:20px}
+#underdrawn h2{font:400 clamp(46px,5.2vw,76px)/1 "IM Fell English",Georgia,serif}
+#underdrawn .how{font-size:18px}
+#doublesided{background:#2b3488;--b:#f28c28}
+#doublesided h2{color:#ffc93c}
+
+footer{padding:36px max(5vw,20px) 48px;background:#141a3c;font-size:16px}
+footer p{margin:0}
+
+@media(max-width:760px){
+  header{min-height:min(88svh,720px)}
+  header::after{background:linear-gradient(#1d1030d9,#1d103099 45%,#1d103000 68%)}
+  nav{gap:0 20px;font-size:16px}
+  .lead{margin-block:0 auto;padding-top:18px}
+  h1 img{width:min(420px,86vw)}
+  section,section:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+  section:nth-of-type(even)>a{order:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/hero.jpg" alt="Ultraguy, an orange armoured robot, on a rooftop looking over a wireframe city at sunset" width="1280" height="720">
+  <nav aria-label="Games">
+    <a href="#ultraguy">Ultraguy</a><a href="#ultraguy3d">Ultraguy 3D</a><a href="#underdrawn">Underdrawn</a><a href="#doublesided">Double Sided</a>
+  </nav>
+  <div class="lead">
+    <h1><img src="img/logo.svg" alt="Ultraguy"></h1>
+    <p>One orange robot, four very different games. All of them run free in your browser.</p>
+    <a class="play" href="#ultraguy">See the games</a>
+  </div>
+</header>
+<main>
+  <section id="ultraguy">
+    <a href="https://jadgowen.github.io/ultraguy/" aria-label="Play Ultraguy"><img src="img/ultraguy.jpg" alt="Pixel-art city street with Ultraguy facing a red walker robot" loading="lazy"></a>
+    <div>
+      <h2>Ultraguy</h2>
+      <p>The one that started it: a run-and-gun platformer. Beat eight bosses in any order, take their weapons, and use them on each other. Then storm the fortress.</p>
+      <p class="how">Keyboard, gamepad or touch</p>
+      <a class="play" href="https://jadgowen.github.io/ultraguy/">Play Ultraguy</a>
+    </div>
+  </section>
+  <section id="ultraguy3d">
+    <a href="https://jadgowen.github.io/ultraguy3d/" aria-label="Play Ultraguy 3D"><img src="img/ultraguy3d.jpg" alt="Ultraguy on a city rooftop, with the green boss Vertex ahead" loading="lazy"></a>
+    <div>
+      <h2>Ultraguy 3D</h2>
+      <p>The world used to be flat. One morning it unfolded, and the back of everything was blank. Now CULL is deleting whatever nobody’s looking at, so go and look. A story shooter, in first or third person.</p>
+      <p class="how">Keyboard and mouse, or gamepad. Needs a computer.</p>
+      <a class="play" href="https://jadgowen.github.io/ultraguy3d/">Play Ultraguy 3D</a>
+    </div>
+  </section>
+  <section id="underdrawn">
+    <a href="https://jadgowen.github.io/ultraguy-underdrawn/" aria-label="Play Ultraguy: Underdrawn"><img src="img/underdrawn.jpg" alt="Ultraguy, sword in hand, in a pen-and-ink stone courtyard with an enemy waiting by the stairs" loading="lazy"></a>
+    <div>
+      <h2>Ultraguy: Underdrawn</h2>
+      <p>Beneath every finished picture is the one that was drawn first. A soulslike in pen and ink, set among the Creator’s crossed-out first tries. You’re the only thing down there in colour, and they want it.</p>
+      <p class="how">Keyboard and mouse, or gamepad. Needs a computer.</p>
+      <a class="play" href="https://jadgowen.github.io/ultraguy-underdrawn/">Play Underdrawn</a>
+    </div>
+  </section>
+  <section id="doublesided">
+    <a href="https://jadgowen.github.io/ultraguy-cards/" aria-label="Play Ultraguy: Double Sided"><img src="img/doublesided.jpg" alt="A card battle: Ultraguy against two red drones, with a hand of five cards" loading="lazy"></a>
+    <div>
+      <h2>Ultraguy: Double Sided</h2>
+      <p>A roguelite deckbuilder where every card has two sides. Play one and it turns over, so next time you draw its back. The backs start out blank, and you decide what gets drawn there.</p>
+      <p class="how">Mouse, touch or keyboard</p>
+      <a class="play" href="https://jadgowen.github.io/ultraguy-cards/">Play Double Sided</a>
+    </div>
+  </section>
+</main>
+<footer><p>More from the Ultraguy universe to come.</p></footer>
+</body>
+</html>
