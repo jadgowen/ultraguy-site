@@ -42,11 +42,19 @@ h1 img{width:min(620px,48vw)}
 
 section{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center;padding:clamp(48px,7vw,104px) max(5vw,20px)}
 section>a img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
-section:nth-of-type(even)>a{order:2}
+section:nth-of-type(even)>a,section:nth-of-type(even)>.trailer{order:2}
 section:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
 h2{margin:0 0 14px;font:italic 800 clamp(38px,4.2vw,60px)/1 Kanit,"Avenir Next",sans-serif;text-wrap:balance}
 section p{margin:0 0 14px;max-width:34em}
 section .how{font-size:16px;margin-bottom:26px}
+
+.trailer{position:relative}
+.trailer video{display:block;width:100%;height:auto;aspect-ratio:1920/804;object-fit:cover;border-radius:6px;background:#000}
+.trailer button{position:absolute;inset:0;width:100%;border:0;border-radius:6px;padding:0 0 18px 20px;display:flex;align-items:flex-end;gap:12px;background:linear-gradient(#1d103000 55%,#1d1030b0);color:#fff;font:600 19px/1 Kanit,"Avenir Next",sans-serif;cursor:pointer}
+.trailer button[hidden]{display:none}
+.trailer button::before{content:"";border:solid transparent;border-width:10px 0 10px 17px;border-left-color:#ffc93c}
+.trailer button:hover{background:linear-gradient(#1d103000 35%,#1d1030d0)}
+.trailer button:focus-visible{outline:3px solid #5ef0c8;outline-offset:4px}
 
 #ultraguy{background:#9fd3ef;color:#14233a;--b:#14233a;--t:#fff}
 #ultraguy h2{font:600 clamp(44px,5vw,72px)/1 "Pixelify Sans",monospace}
@@ -68,7 +76,7 @@ footer p{margin:0}
   .lead{margin-block:0 auto;padding-top:18px}
   h1 img{width:min(420px,86vw)}
   section,section:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
-  section:nth-of-type(even)>a{order:0}
+  section:nth-of-type(even)>a,section:nth-of-type(even)>.trailer{order:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -96,7 +104,14 @@ footer p{margin:0}
     </div>
   </section>
   <section id="ultraguy3d">
-    <a href="https://3d.ultraguy.net/" aria-label="Play Ultraguy 3D"><img src="img/ultraguy3d.jpg" alt="Ultraguy on a city rooftop, with the green boss Vertex ahead" loading="lazy"></a>
+    <div class="trailer">
+      <video controls playsinline preload="none" poster="img/ultraguy3d-trailer.jpg" width="1920" height="804" aria-label="Ultraguy 3D trailer">
+        <source src="video/ultraguy3d-trailer-phone.mp4" type="video/mp4" media="(max-width:760px)">
+        <source src="video/ultraguy3d-trailer.mp4" type="video/mp4">
+        <a href="video/ultraguy3d-trailer.mp4">Watch the Ultraguy 3D trailer</a>
+      </video>
+      <button type="button" hidden>Watch the trailer</button>
+    </div>
     <div>
       <h2>Ultraguy 3D</h2>
       <p>The world used to be flat. One morning it unfolded, and the back of everything was blank. Now CULL is deleting whatever nobody’s looking at, so go and look. A story shooter, in first or third person.</p>
@@ -124,5 +139,13 @@ footer p{margin:0}
   </section>
 </main>
 <footer><p>More from the Ultraguy universe to come.</p></footer>
+<script>
+// The trailer shows as a still with a play button; the browser's own controls take over once it's started.
+document.querySelectorAll('.trailer').forEach((t) => {
+  const v = t.querySelector('video'), b = t.querySelector('button');
+  v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); });
+});
+</script>
 </body>
 </html>
