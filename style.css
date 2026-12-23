@@ -1,0 +1,134 @@
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:#2b1838;color:#fff;font:400 18px/1.55 Kanit,"Avenir Next",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+[id]{scroll-margin-top:53px}
+a{color:inherit}
+a:focus-visible{outline:3px solid #5ef0c8;outline-offset:4px}
+
+/* The bar along the top takes the colour of whichever game you're in */
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:6px max(5vw,20px);background:var(--bar,#2b1838);color:var(--bart,#fff);transition:background-color .35s,color .35s}
+nav a,nav button{padding:10px 0;font:600 17px/1.3 Kanit,"Avenir Next",sans-serif;text-decoration:none;color:inherit}
+nav a:hover,nav button:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+nav button{margin-left:auto;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid #5ef0c8;outline-offset:4px}
+
+/* The city: lines, and solid only where it's being looked at */
+header{position:relative;min-height:min(calc(100svh - 56px),900px);display:flex;flex-direction:column;overflow:hidden;background:#ff9a70}
+.city{position:absolute;inset:-3%}
+.city img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:72% 60%;transform:translate3d(calc(var(--px,0)*var(--d)*1px),calc(var(--py,0)*var(--d)*.5px + var(--s,0)*var(--d)*-.9px),0)}
+.city .sky{--d:-5}.city .far{--d:-13}.city .near{--d:-34}
+.live .city .solid{-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 calc(var(--r,0px)*.62),#0000 var(--r,0px));mask:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 calc(var(--r,0px)*.62),#0000 var(--r,0px))}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d1030e0,#1d103080 42%,#1d103000 62%);pointer-events:none}
+.lead{position:relative;z-index:1;padding-inline:max(5vw,20px)}
+.lead{margin-block:auto;padding-block:24px 64px}
+h1{margin:0}
+h1 img{width:min(620px,48vw)}
+.lead p{max-width:24em;margin:20px 0 28px;font-size:clamp(19px,1.7vw,24px);line-height:1.4}
+
+.play{display:inline-block;padding:13px 30px;border-radius:8px;background:var(--b,#f28c28);color:var(--t,#1d1030);font-weight:600;font-size:19px;text-decoration:none}
+.play:hover{filter:brightness(1.1)}
+
+section{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center;padding:clamp(48px,7vw,104px) max(5vw,20px)}
+section>a img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+section:nth-of-type(even)>a,section:nth-of-type(even)>.trailer{order:2}
+section:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+h2{margin:0 0 14px;font:italic 800 clamp(38px,4.2vw,60px)/1 Kanit,"Avenir Next",sans-serif;text-wrap:balance}
+section p{margin:0 0 14px;max-width:34em}
+section .how{font-size:16px;margin-bottom:26px}
+
+/* It used to be flat. Then it unfolded */
+.trailer{position:relative;transform-origin:50% 100%;transform:perspective(1100px) rotateX(calc((1 - var(--in,1))*74deg))}
+.trailer video{display:block;width:100%;height:auto;aspect-ratio:1920/804;object-fit:cover;border-radius:6px;background:#000}
+.trailer button{position:absolute;inset:0;width:100%;border:0;border-radius:6px;padding:0 0 18px 20px;display:flex;align-items:flex-end;gap:12px;background:linear-gradient(#1d103000 55%,#1d1030b0);color:#fff;font:600 19px/1 Kanit,"Avenir Next",sans-serif;cursor:pointer}
+.trailer button[hidden]{display:none}
+.trailer button::before{content:"";border:solid transparent;border-width:10px 0 10px 17px;border-left-color:#ffc93c}
+.trailer button:hover{background:linear-gradient(#1d103000 35%,#1d1030d0)}
+.trailer button:focus-visible{outline:3px solid #5ef0c8;outline-offset:4px}
+
+#ultraguy{background:#9fd3ef;color:#14233a;--b:#14233a;--t:#fff}
+#ultraguy{padding-bottom:calc(clamp(48px,7vw,104px) + 132px)}
+.runner{position:absolute;left:0;bottom:0;width:100%;height:148px;display:block;cursor:pointer;image-rendering:pixelated;touch-action:manipulation}
+#ultraguy h2{font:600 clamp(44px,5vw,72px)/1 "Pixelify Sans",monospace}
+#ultraguy img{image-rendering:pixelated}
+#ultraguy3d{background:#6b2f63;--b:#ffc93c}
+#underdrawn{background:#17151c;color:#e6dcc4;--b:#e6dcc4;--t:#17151c;font-family:"IM Fell English",Georgia,serif;font-size:20px}
+#underdrawn h2{font:400 clamp(46px,5.2vw,76px)/1 "IM Fell English",Georgia,serif}
+#underdrawn .how{font-size:18px}
+/* The sketch, and the ink going over it */
+.sheet{position:relative;display:block}
+.sheet svg{display:block;width:100%;height:auto;border-radius:6px}
+.sheet .pen{fill:none;stroke:#fff;stroke-width:215;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--in,1))}
+section:nth-of-type(even)>.table{order:2}
+#underdrawn h2 span{position:relative;display:inline-block}
+#underdrawn h2 span::after{content:"";position:absolute;left:-3%;right:-4%;top:56%;height:5px;border-radius:50% 20% 60% 10%;background:#d8322a;rotate:-1deg;transform:scaleX(var(--cross,1));transform-origin:0 50%;transition:transform .7s .2s cubic-bezier(.5,0,.2,1)}
+#doublesided{background:#2b3488;--b:#f28c28}
+#doublesided h2{color:#ffc93c}
+
+/* The hand: Double Sided's own cards (its style.css), that turn over */
+.table{position:relative;aspect-ratio:16/10.4;container-type:inline-size;--ink:#0a0e20;--gold:#ffd23f;--orange:#f28c28;--paper:#f6efdc;--pencil:#5b5a68}
+.table>img{position:absolute;inset:0 0 auto;width:100%;height:48%;object-fit:cover;object-position:50% 0;border-radius:6px 6px 0 0}
+.table::before{content:"";position:absolute;inset:48% 0 0;background:#0e1330;border-top:2px solid #2f3c86;border-radius:0 0 6px 6px}
+.hand{position:absolute;inset:auto 0 3%;display:flex;justify-content:center}
+.card{--w:18.4cqi;position:relative;width:var(--w);height:calc(var(--w)*1.42);margin:0 .1cqi;padding:0;border:0;background:none;perspective:700px;font:700 calc(var(--w)*.083)/1.2 ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--ink);text-align:center;cursor:pointer;rotate:calc(var(--i)*4deg);translate:0 calc(var(--i)*var(--i)*1.1cqi + (1 - var(--dealt,1))*60cqi);transition:translate .5s calc(var(--n)*70ms) cubic-bezier(.2,.8,.3,1)}
+.card:hover,.card:focus-visible{translate:0 calc(var(--i)*var(--i)*1.1cqi - 2.4cqi);transition-delay:0s;transition-duration:.18s;z-index:1}
+.inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,.1,.3,1)}
+.over>.inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;border:calc(var(--w)*.024) solid var(--ink);border-radius:calc(var(--w)*.08);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.front{--a:var(--orange);--b:var(--gold);--c:#6fd6ff;background:radial-gradient(#ffffff30 22%,transparent 26%) 0 0/7px 7px,var(--tone)}
+.k-attack{--tone:#ef5f43}.k-skill{--tone:#4a90e8}
+.rear{--a:#0000;--b:#0000;--c:#5b5a6826;transform:rotateY(180deg);background:repeating-linear-gradient(#0000 0 11px,#7aa6d033 11px 12px),var(--paper);border-color:var(--pencil)}
+.rear.k-blank{border-style:dashed;color:#6e6c78;background:var(--paper)}
+.cost{position:absolute;left:3%;top:2%;z-index:1;width:1.95em;height:1.95em;border-radius:50%;display:grid;place-items:center;font:900 1.55em/1 "Arial Black",system-ui,sans-serif;background:var(--gold);border:.13em solid var(--ink)}
+.rear .cost{background:var(--paper);border-color:var(--pencil);color:#3a3946}
+.name{font-size:.78em;line-height:1.05;min-height:2.75em;text-wrap:balance;display:grid;place-items:center;padding:.15em .4em 0 3.7em;color:#fff;text-shadow:0 1px 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),-1px 0 0 var(--ink)}
+.rear .name{color:#3a3946;text-shadow:none}
+.art{flex:0 0 37%;min-height:0;margin:0 5%;border:.15em solid var(--ink);border-radius:.5em;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#ffffffc8,#ffffff70)}
+.rear .art{border:0;background:none}
+.drawing{width:84%;height:100%;min-height:0}
+.drawing path,.drawing circle{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.drawing .a{fill:var(--a)}.drawing .b{fill:var(--b)}.drawing .c{fill:var(--c)}.drawing .w{fill:#fff}.drawing .k{fill:var(--ink)}.drawing .l{fill:none}
+.drawing .again{display:none}
+.rear .drawing path,.rear .drawing circle{stroke:var(--pencil);stroke-width:1.8}
+.rear .drawing .again{display:block;opacity:.45;transform:translate(1.4px,1px) rotate(.8deg)}
+.k-blank .drawing{opacity:.35}
+.text{flex:1;min-height:0;margin:4% 5% 0;padding:0 3%;display:grid;place-items:center;text-wrap:balance;background:#fffdf4;border-radius:.5em}
+.text.long{font-size:.88em}.text em{font-style:normal;color:#b4541a}
+.rear .text{background:none}
+.foot{display:flex;justify-content:space-between;gap:.4em;padding:.15em .7em .25em;font-size:.78em;white-space:nowrap;color:#fff}
+.foot .other{overflow:hidden;text-overflow:ellipsis}
+.rear .foot{color:#6e6c78}
+
+footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding:36px max(5vw,20px) 48px;background:#141a3c;font-size:16px}
+footer p{margin:0}
+footer div{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{padding:6px 0;text-underline-offset:4px}
+
+/* About, Disclaimer, Privacy */
+.page{padding:clamp(40px,6vw,88px) max(5vw,20px) clamp(56px,8vw,120px)}
+.page h1{font:italic 800 clamp(46px,7vw,92px)/1 Kanit,"Avenir Next",sans-serif;margin:0 0 28px;color:#ffc93c}
+.about{position:relative;isolation:isolate}
+.about::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:max(560px,46vw);background:linear-gradient(90deg,#2b1838 38%,#2b183800 78%),linear-gradient(#2b183800 62%,#2b1838),url(img/city/near.webp) 72% 60%/cover,url(img/city/wire.webp) 72% 60%/cover,url(img/city/sky.webp) 72% 60%/cover}
+.page h2{font-size:clamp(28px,3vw,40px);margin:48px 0 12px}
+.page p,.page ul{max-width:38em;margin:0 0 16px}
+.page ul{padding-left:1.2em}.page li{margin-bottom:8px}
+.page .big{font-size:clamp(21px,2vw,27px);line-height:1.4;max-width:30em}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 48px;margin:0;max-width:1100px}
+.cast dt{font:italic 800 26px/1.1 Kanit,"Avenir Next",sans-serif;color:#ffc93c}
+.cast dd{margin:6px 0 0}
+
+@media(max-width:760px){
+  header{min-height:min(84svh,720px)}
+  header::after{background:linear-gradient(#1d1030d9,#1d103099 45%,#1d103000 68%)}
+  nav{position:static;gap:0 18px;padding-block:4px}
+  [id]{scroll-margin-top:0}
+  .city img{object-position:77% 60%}
+  .about::before{opacity:.28}
+  nav a,nav button{font-size:15px;padding:8px 0}
+  nav button{margin-left:0}
+  .lead{margin-block:0 auto;padding-top:18px}
+  h1 img{width:min(420px,86vw)}
+  section,section:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+  section:nth-of-type(even)>a,section:nth-of-type(even)>.trailer,section:nth-of-type(even)>.table{order:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav,.card,.inner,#underdrawn h2 span::after{transition:none!important}}

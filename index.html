@@ -17,76 +17,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Kanit:ital,wght@0,400;0,600;1,800&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;color-scheme:dark}
-body{margin:0;background:#2b1838;color:#fff;font:400 18px/1.55 Kanit,"Avenir Next",sans-serif;overflow-x:clip}
-img{display:block;max-width:100%}
-a{color:inherit}
-a:focus-visible{outline:3px solid #5ef0c8;outline-offset:4px}
-
-header{position:relative;min-height:min(92svh,860px);display:flex;flex-direction:column;overflow:hidden}
-header>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 60%}
-header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d1030e0,#1d103080 42%,#1d103000 62%)}
-nav,.lead{position:relative;z-index:1;padding-inline:max(5vw,20px)}
-nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:14px}
-nav a{padding:10px 0;font-weight:600;text-decoration:none}
-nav a:hover{text-decoration:underline;text-underline-offset:6px}
-.lead{margin-block:auto;padding-block:24px 64px}
-h1{margin:0}
-h1 img{width:min(620px,48vw)}
-.lead p{max-width:24em;margin:20px 0 28px;font-size:clamp(19px,1.7vw,24px);line-height:1.4}
-
-.play{display:inline-block;padding:13px 30px;border-radius:8px;background:var(--b,#f28c28);color:var(--t,#1d1030);font-weight:600;font-size:19px;text-decoration:none}
-.play:hover{filter:brightness(1.1)}
-
-section{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center;padding:clamp(48px,7vw,104px) max(5vw,20px)}
-section>a img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
-section:nth-of-type(even)>a,section:nth-of-type(even)>.trailer{order:2}
-section:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
-h2{margin:0 0 14px;font:italic 800 clamp(38px,4.2vw,60px)/1 Kanit,"Avenir Next",sans-serif;text-wrap:balance}
-section p{margin:0 0 14px;max-width:34em}
-section .how{font-size:16px;margin-bottom:26px}
-
-.trailer{position:relative}
-.trailer video{display:block;width:100%;height:auto;aspect-ratio:1920/804;object-fit:cover;border-radius:6px;background:#000}
-.trailer button{position:absolute;inset:0;width:100%;border:0;border-radius:6px;padding:0 0 18px 20px;display:flex;align-items:flex-end;gap:12px;background:linear-gradient(#1d103000 55%,#1d1030b0);color:#fff;font:600 19px/1 Kanit,"Avenir Next",sans-serif;cursor:pointer}
-.trailer button[hidden]{display:none}
-.trailer button::before{content:"";border:solid transparent;border-width:10px 0 10px 17px;border-left-color:#ffc93c}
-.trailer button:hover{background:linear-gradient(#1d103000 35%,#1d1030d0)}
-.trailer button:focus-visible{outline:3px solid #5ef0c8;outline-offset:4px}
-
-#ultraguy{background:#9fd3ef;color:#14233a;--b:#14233a;--t:#fff}
-#ultraguy h2{font:600 clamp(44px,5vw,72px)/1 "Pixelify Sans",monospace}
-#ultraguy img{image-rendering:pixelated}
-#ultraguy3d{background:#6b2f63;--b:#ffc93c}
-#underdrawn{background:#17151c;color:#e6dcc4;--b:#e6dcc4;--t:#17151c;font-family:"IM Fell English",Georgia,serif;font-size:20px}
-#underdrawn h2{font:400 clamp(46px,5.2vw,76px)/1 "IM Fell English",Georgia,serif}
-#underdrawn .how{font-size:18px}
-#doublesided{background:#2b3488;--b:#f28c28}
-#doublesided h2{color:#ffc93c}
-
-footer{padding:36px max(5vw,20px) 48px;background:#141a3c;font-size:16px}
-footer p{margin:0}
-
-@media(max-width:760px){
-  header{min-height:min(88svh,720px)}
-  header::after{background:linear-gradient(#1d1030d9,#1d103099 45%,#1d103000 68%)}
-  nav{gap:0 20px;font-size:16px}
-  .lead{margin-block:0 auto;padding-top:18px}
-  h1 img{width:min(420px,86vw)}
-  section,section:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
-  section:nth-of-type(even)>a,section:nth-of-type(even)>.trailer{order:0}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav aria-label="Main">
+  <a href="#ultraguy">Ultraguy</a><a href="#ultraguy3d">Ultraguy 3D</a><a href="#underdrawn">Underdrawn</a><a href="#doublesided">Double Sided</a><a href="about.html">About</a><button type="button" id="motion" hidden>Pause motion</button>
+</nav>
 <header>
-  <img src="img/hero.jpg" alt="Ultraguy, an orange armoured robot, on a rooftop looking over a wireframe city at sunset" width="1280" height="720">
-  <nav aria-label="Games">
-    <a href="#ultraguy">Ultraguy</a><a href="#ultraguy3d">Ultraguy 3D</a><a href="#underdrawn">Underdrawn</a><a href="#doublesided">Double Sided</a>
-  </nav>
+  <div class="city" role="img" aria-label="Ultraguy, an orange armoured robot, on a rooftop at sunset, looking over a city that's only solid where it's being looked at">
+    <img class="sky" src="img/city/sky.webp" alt=""><img class="far" src="img/city/wire.webp" alt=""><img class="far solid" src="img/city/solid.webp" alt=""><img class="near" src="img/city/near.webp" alt="">
+  </div>
   <div class="lead">
     <h1><img src="img/logo.svg" alt="Ultraguy"></h1>
     <p>One orange robot, four very different games. All of them run free in your browser.</p>
@@ -102,6 +42,7 @@ footer p{margin:0}
       <p class="how">Keyboard, gamepad or touch</p>
       <a class="play" href="https://play.ultraguy.net/">Play Ultraguy</a>
     </div>
+    <canvas class="runner" aria-hidden="true"></canvas>
   </section>
   <section id="ultraguy3d">
     <div class="trailer">
@@ -120,16 +61,28 @@ footer p{margin:0}
     </div>
   </section>
   <section id="underdrawn">
-    <a href="https://underdrawn.ultraguy.net/" aria-label="Play Ultraguy: Underdrawn"><img src="img/underdrawn.jpg" alt="Ultraguy, sword in hand, in a pen-and-ink stone courtyard with an enemy waiting by the stairs" loading="lazy"></a>
+    <a class="sheet" href="https://underdrawn.ultraguy.net/" aria-label="Play Ultraguy: Underdrawn"><svg viewBox="0 0 1280 720" role="img" aria-label="Ultraguy, sword in hand, in a stone courtyard: a pencil sketch being inked and coloured">
+      <mask id="ink"><path class="pen" pathLength="1" d="M-80 40L240 -60L-80 260L560 -60L-80 480L880 -60L-80 700L1200 -60L100 780L1360 40L420 780L1360 260L740 780L1360 480L1060 780L1360 700"/></mask>
+      <image href="img/underdrawn-pencil.jpg" width="1280" height="720"/><image href="img/underdrawn.jpg" width="1280" height="720" mask="url(#ink)"/>
+    </svg></a>
     <div>
-      <h2>Ultraguy: Underdrawn</h2>
+      <h2>Ultraguy: <span>Underdrawn</span></h2>
       <p>Beneath every finished picture is the one that was drawn first. A soulslike in pen and ink, set among the Creator’s crossed-out first tries. You’re the only thing down there in colour, and they want it.</p>
       <p class="how">Keyboard and mouse, or gamepad. Needs a computer.</p>
       <a class="play" href="https://underdrawn.ultraguy.net/">Play Underdrawn</a>
     </div>
   </section>
   <section id="doublesided">
-    <a href="https://cards.ultraguy.net/" aria-label="Play Ultraguy: Double Sided"><img src="img/doublesided.jpg" alt="A card battle: Ultraguy against two red drones, with a hand of five cards" loading="lazy"></a>
+    <div class="table">
+      <img src="img/doublesided.jpg" alt="A card battle: Ultraguy against two red drones" loading="lazy">
+      <div class="hand">
+        <button class="card" type="button" style="--i:-2;--n:0" aria-label="ULTRA SHOT. Turn it over"><span class="inner"><span class="face front k-attack"><span class="cost">1</span><span class="name">ULTRA SHOT</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="a" d="M4 26 H30 L38 22 V50 L30 46 H4 Z"/><path class="b" d="M36 20 H44 V52 H36 Z"/><path class="c" d="M52 30 H76 Q88 36 76 42 H52 Q58 36 52 30 Z"/><path class="l" d="M50 24 H62 M50 48 H62"/></g><g><path class="a" d="M4 26 H30 L38 22 V50 L30 46 H4 Z"/><path class="b" d="M36 20 H44 V52 H36 Z"/><path class="c" d="M52 30 H76 Q88 36 76 42 H52 Q58 36 52 30 Z"/><path class="l" d="M50 24 H62 M50 48 H62"/></g></svg></span><span class="text"><span>Deal 6 damage.</span></span><span class="foot"><span>ATTACK</span><span class="other">↻ SECOND SHOT</span></span></span><span class="face rear k-attack"><span class="cost">1</span><span class="name">SECOND SHOT</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="a" d="M4 26 H30 L38 22 V50 L30 46 H4 Z"/><path class="b" d="M36 20 H44 V52 H36 Z"/><path class="c" d="M52 30 H76 Q88 36 76 42 H52 Q58 36 52 30 Z"/><path class="l" d="M50 24 H62 M50 48 H62"/></g><g><path class="a" d="M4 26 H30 L38 22 V50 L30 46 H4 Z"/><path class="b" d="M36 20 H44 V52 H36 Z"/><path class="c" d="M52 30 H76 Q88 36 76 42 H52 Q58 36 52 30 Z"/><path class="l" d="M50 24 H62 M50 48 H62"/></g></svg></span><span class="text"><span>Deal 9 damage.</span></span><span class="foot"><span>ATTACK</span><span class="other">↻ ULTRA SHOT</span></span></span></span></button>
+        <button class="card" type="button" style="--i:-1;--n:1" aria-label="GUARD. Turn it over"><span class="inner"><span class="face front k-skill"><span class="cost">1</span><span class="name">GUARD</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="a" d="M50 6 L78 14 V36 Q76 56 50 66 Q24 56 22 36 V14 Z"/><path class="c" d="M50 16 L68 21 V36 Q66 49 50 56 Z"/></g><g><path class="a" d="M50 6 L78 14 V36 Q76 56 50 66 Q24 56 22 36 V14 Z"/><path class="c" d="M50 16 L68 21 V36 Q66 49 50 56 Z"/></g></svg></span><span class="text"><span>Gain 5 <em>SHIELD</em>.</span></span><span class="foot"><span>SKILL</span><span class="other">↻ BLANK</span></span></span><span class="face rear k-blank"><span class="cost">0</span><span class="name">BLANK</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="l" d="M24 12 H76 V58 H24 Z M24 12 L76 58 M76 12 L24 58"/><circle class="l" cx="50" cy="35" r="16"/></g><g><path class="l" d="M24 12 H76 V58 H24 Z M24 12 L76 58 M76 12 L24 58"/><circle class="l" cx="50" cy="35" r="16"/></g></svg></span><span class="text"><span>Gain 2 <em>SHIELD</em>.</span></span><span class="foot"><span></span><span class="other">↻ GUARD</span></span></span></span></button>
+        <button class="card" type="button" style="--i:0;--n:2" aria-label="TURN IT OVER. Turn it over"><span class="inner"><span class="face front k-skill"><span class="cost">0</span><span class="name">TURN IT OVER</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="a" d="M22 14 H48 V58 H22 Z"/><path class="w" d="M54 14 H80 V58 H54 Z"/><path class="l" d="M34 8 Q52 -2 68 8 M68 8 L60 8 M68 8 L66 1 M60 24 H74 M60 32 H70"/></g><g><path class="a" d="M22 14 H48 V58 H22 Z"/><path class="w" d="M54 14 H80 V58 H54 Z"/><path class="l" d="M34 8 Q52 -2 68 8 M68 8 L60 8 M68 8 L66 1 M60 24 H74 M60 32 H70"/></g></svg></span><span class="text"><span>Turn over a card in your hand.</span></span><span class="foot"><span>SKILL</span><span class="other">↻ PEEK</span></span></span><span class="face rear k-skill"><span class="cost">0</span><span class="name">PEEK</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="w" d="M6 36 Q50 -6 94 36 Q50 78 6 36 Z"/><circle class="c" cx="50" cy="36" r="17"/><circle class="k" cx="50" cy="36" r="8"/></g><g><path class="w" d="M6 36 Q50 -6 94 36 Q50 78 6 36 Z"/><circle class="c" cx="50" cy="36" r="17"/><circle class="k" cx="50" cy="36" r="8"/></g></svg></span><span class="text"><span>Gain 2 <em>SHIELD</em>. Draw a card.</span></span><span class="foot"><span>SKILL</span><span class="other">↻ TURN IT OVER</span></span></span></span></button>
+        <button class="card" type="button" style="--i:1;--n:3" aria-label="BACKHAND. Turn it over"><span class="inner"><span class="face front k-attack"><span class="cost">1</span><span class="name">BACKHAND</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="b" d="M22 34 Q22 20 34 20 H70 Q84 20 84 34 V46 Q84 60 68 60 H40 Q22 60 22 44 Z"/><path class="l" d="M38 20 V36 M52 20 V36 M66 20 V36 M22 38 H84"/><path class="l" d="M4 24 H14 M2 38 H12 M4 52 H14"/></g><g><path class="b" d="M22 34 Q22 20 34 20 H70 Q84 20 84 34 V46 Q84 60 68 60 H40 Q22 60 22 44 Z"/><path class="l" d="M38 20 V36 M52 20 V36 M66 20 V36 M22 38 H84"/><path class="l" d="M4 24 H14 M2 38 H12 M4 52 H14"/></g></svg></span><span class="text"><span>Deal 5 damage. 3 more for each card in hand showing its back.</span></span><span class="foot"><span>ATTACK</span><span class="other">↻ HAYMAKER</span></span></span><span class="face rear k-attack"><span class="cost">2</span><span class="name">HAYMAKER</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="c" d="M32.0 16.0L37.2 29.2L50.8 25.0L43.7 37.3L55.4 45.3L41.4 47.5L42.4 61.6L32.0 52.0L21.6 61.6L22.6 47.5L8.6 45.3L20.3 37.3L13.2 25.0L26.8 29.2Z"/><path class="b" d="M66.0 4.0L70.8 16.1L83.2 12.3L76.7 23.6L87.4 30.9L74.6 32.9L75.5 45.8L66.0 37.0L56.5 45.8L57.4 32.9L44.6 30.9L55.3 23.6L48.8 12.3L61.2 16.1Z"/><path class="a" d="M70.0 41.0L73.3 48.4L81.3 47.5L76.5 54.0L81.3 60.5L73.3 59.6L70.0 67.0L66.8 59.6L58.7 60.5L63.5 54.0L58.7 47.5L66.8 48.4Z"/></g><g><path class="c" d="M32.0 16.0L37.2 29.2L50.8 25.0L43.7 37.3L55.4 45.3L41.4 47.5L42.4 61.6L32.0 52.0L21.6 61.6L22.6 47.5L8.6 45.3L20.3 37.3L13.2 25.0L26.8 29.2Z"/><path class="b" d="M66.0 4.0L70.8 16.1L83.2 12.3L76.7 23.6L87.4 30.9L74.6 32.9L75.5 45.8L66.0 37.0L56.5 45.8L57.4 32.9L44.6 30.9L55.3 23.6L48.8 12.3L61.2 16.1Z"/><path class="a" d="M70.0 41.0L73.3 48.4L81.3 47.5L76.5 54.0L81.3 60.5L73.3 59.6L70.0 67.0L66.8 59.6L58.7 60.5L63.5 54.0L58.7 47.5L66.8 48.4Z"/></g></svg></span><span class="text"><span>Deal 20 damage.</span></span><span class="foot"><span>ATTACK</span><span class="other">↻ BACKHAND</span></span></span></span></button>
+        <button class="card" type="button" style="--i:2;--n:4" aria-label="ULTRA SHOT. Turn it over"><span class="inner"><span class="face front k-attack"><span class="cost">1</span><span class="name">ULTRA SHOT</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="a" d="M4 26 H30 L38 22 V50 L30 46 H4 Z"/><path class="b" d="M36 20 H44 V52 H36 Z"/><path class="c" d="M52 30 H76 Q88 36 76 42 H52 Q58 36 52 30 Z"/><path class="l" d="M50 24 H62 M50 48 H62"/></g><g><path class="a" d="M4 26 H30 L38 22 V50 L30 46 H4 Z"/><path class="b" d="M36 20 H44 V52 H36 Z"/><path class="c" d="M52 30 H76 Q88 36 76 42 H52 Q58 36 52 30 Z"/><path class="l" d="M50 24 H62 M50 48 H62"/></g></svg></span><span class="text"><span>Deal 6 damage.</span></span><span class="foot"><span>ATTACK</span><span class="other">↻ DOUBLE TAP</span></span></span><span class="face rear k-attack"><span class="cost">1</span><span class="name">DOUBLE TAP</span><span class="art"><svg class="drawing" viewBox="0 -4 100 80" aria-hidden="true"><g class="again"><path class="a" d="M4 26 H30 L38 22 V50 L30 46 H4 Z"/><path class="b" d="M36 20 H44 V52 H36 Z"/><path class="c" d="M54 14 H76 l7 4 l-7 4 H54 Z"/><path class="c" d="M62 32 H84 l7 4 l-7 4 H62 Z"/><path class="c" d="M54 50 H76 l7 4 l-7 4 H54 Z"/></g><g><path class="a" d="M4 26 H30 L38 22 V50 L30 46 H4 Z"/><path class="b" d="M36 20 H44 V52 H36 Z"/><path class="c" d="M54 14 H76 l7 4 l-7 4 H54 Z"/><path class="c" d="M62 32 H84 l7 4 l-7 4 H62 Z"/><path class="c" d="M54 50 H76 l7 4 l-7 4 H54 Z"/></g></svg></span><span class="text"><span>Deal 5 damage 2 times.</span></span><span class="foot"><span>ATTACK</span><span class="other">↻ ULTRA SHOT</span></span></span></span></button>
+      </div>
+    </div>
     <div>
       <h2>Ultraguy: Double Sided</h2>
       <p>A roguelite deckbuilder where every card has two sides. Play one and it turns over, so next time you draw its back. The backs start out blank, and you decide what gets drawn there.</p>
@@ -138,14 +91,10 @@ footer p{margin:0}
     </div>
   </section>
 </main>
-<footer><p>More from the Ultraguy universe to come.</p></footer>
-<script>
-// The trailer shows as a still with a play button; the browser's own controls take over once it's started.
-document.querySelectorAll('.trailer').forEach((t) => {
-  const v = t.querySelector('video'), b = t.querySelector('button');
-  v.controls = false; b.hidden = false;
-  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); });
-});
-</script>
+<footer>
+  <p>More from the Ultraguy universe to come.</p>
+  <div><a href="./">Games</a><a href="about.html">About</a><a href="disclaimer.html">Disclaimer</a><a href="privacy.html">Privacy</a></div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>
