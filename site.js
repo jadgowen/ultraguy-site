@@ -125,6 +125,56 @@ const run = (() => {
   return { frame: (dt) => { if (on) { step(dt); draw(); } }, draw };
 })();
 
+// --- Taking Turns: a queue. Whoever's at the front goes when the number changes; click or tap, and it's the next one's turn ---
+const queue = (() => {
+  const cv = $('.queue'), g = cv.getContext('2d'), Z = 3, H = 53, FLOOR = H - 9, GAP = 33, WHO = 9;
+  const art = new Image(); art.src = 'img/sprite-queue.png'; // (a row each, 40x42: four of walking, one of being pleased)
+  const ROWS = { // (3x5, a row at a time)
+    0: [7, 5, 5, 5, 7], 1: [2, 6, 2, 2, 7], 2: [7, 1, 7, 4, 7], 3: [7, 1, 7, 1, 7], 4: [5, 5, 7, 1, 1], 5: [7, 4, 7, 1, 7], 6: [7, 4, 7, 5, 7], 7: [7, 1, 1, 1, 1], 8: [7, 5, 7, 5, 7], 9: [7, 5, 7, 1, 7] };
+  let W = 400, t = 0, wait = 1.6, n = 503, flash = 0, on = false, line = [], away = [], going = [];
+  const sign = () => Math.round(Math.min(W - 34, W * 0.8)), spot = (i) => sign() - 24 - i * GAP;
+  function size() {
+    W = Math.ceil(cv.clientWidth / Z); cv.width = W; cv.height = H; g.imageSmoothingEnabled = false;
+    const long = Math.min(WHO - 1, Math.floor(sign() / GAP) + 1);
+    going = []; away = [...Array(WHO).keys()]; line = away.splice(0, long).map((who, i) => ({ who, x: spot(i) }));
+    draw();
+  }
+  function next() {
+    if (Math.abs(line[0].x - spot(0)) > 2) return; // (they've to get there first)
+    const p = line.shift(); p.glad = 0.5; going.push(p); n = n === 999 ? 1 : n + 1; flash = 0.5; wait = 2.4;
+    if (away.length) line.push({ who: away.shift(), x: Math.min(-20, line.at(-1).x - GAP) });
+  }
+  function step(dt) {
+    t += dt; wait -= dt; flash -= dt;
+    if (wait < 0) next();
+    line.forEach((p, i) => { const d = spot(i) - p.x; p.on = d > 0.5 && (!i || line[i - 1].x - p.x > GAP - 4); if (p.on) p.x = Math.min(spot(i), p.x + 44 * dt); });
+    for (const p of going) { p.glad -= dt; p.on = p.glad < 0; if (p.on) p.x += 58 * dt; }
+    for (const p of going.filter((q) => q.x > W + 24)) { going.splice(going.indexOf(p), 1); away.push(p.who); if (line.length < WHO - 1 && spot(line.length) > -GAP) line.push({ who: away.shift(), x: Math.min(-20, line.at(-1).x - GAP) }); }
+  }
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#1c4a48'; g.fillRect(0, FLOOR - 1, W, H);
+    g.fillStyle = '#4e5f66'; g.fillRect(0, FLOOR + 1, W, H);
+    for (let i = 0; i < W / 9; i++) { g.fillStyle = i % 3 ? '#5d7076' : '#41525a'; g.fillRect(i * 9 + (i % 2) * 3, FLOOR + 2 + (i * 5) % 6, 5, 1); }
+    for (let i = 0; i < W / 4; i++) { g.fillStyle = i % 5 ? '#2a7a68' : '#6fe0b8'; const h = 1 + (i * 7) % 4; g.fillRect(i * 4 + (i * 3) % 3, FLOOR + 1 - h, 1, h); }
+    // the sign: what number they've got to
+    const s = sign();
+    g.fillStyle = '#1a1428'; g.fillRect(s + 7, 18, 4, FLOOR - 17); g.fillRect(s - 4, 2, 27, 17);
+    g.fillStyle = '#5a6a90'; g.fillRect(s - 3, 3, 25, 15); g.fillRect(s + 8, 19, 2, FLOOR - 19);
+    g.fillStyle = flash > 0 ? '#5a2a10' : '#140c18'; g.fillRect(s - 1, 5, 21, 11);
+    g.fillStyle = flash > 0 ? '#fff1a0' : '#ff9a3a';
+    [...String(n).padStart(3, '0')].forEach((d, k) => ROWS[d].forEach((r, y) => { for (let x = 0; x < 3; x++) if (r & (4 >> x)) g.fillRect(s + 2 + k * 6 + x, 8 + y, 1, 1); }));
+    for (const p of [...line].reverse().concat(going)) {
+      const f = p.glad > 0 ? 4 : p.on && moving ? Math.floor(t * 8 + p.who) % 4 : 0;
+      g.drawImage(art, f * 40, p.who * 42, 40, 42, Math.round(p.x) - 20, FLOOR - 38 - (p.glad > 0 ? Math.round(Math.sin(p.glad * 6.3) * 4) : 0), 40, 42);
+    }
+  }
+  cv.addEventListener('pointerdown', () => { if (moving) next(); });
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(cv);
+  addEventListener('resize', () => { if (Math.ceil(cv.clientWidth / Z) !== W) size(); }); art.onload = size; size();
+  return { frame: (dt) => { if (on) { step(dt); draw(); } }, draw };
+})();
+
 // --- All of it, a frame at a time ---
 let last = 0, asked = 0;
 function frame(now) {
@@ -132,6 +182,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (scrollY < header.offsetHeight) drawCity(now, dt);
   run.frame(dt);
+  queue.frame(dt);
   drawInk(dt);
   if (moving) asked = requestAnimationFrame(frame);
 }
@@ -141,7 +192,7 @@ function setMoving(on) {
   root.classList.toggle('live', on);
   motion.textContent = on ? 'Pause motion' : 'Play motion';
   if (on) { last = performance.now(); if (!asked) asked = requestAnimationFrame(frame); if (!dealt) hand.style.setProperty('--dealt', 0); } else {
-    [trailer, sheet].forEach((e) => e.style.removeProperty('--in')); under.style.removeProperty('--cross'); hand.style.setProperty('--dealt', 1); run.draw();
+    [trailer, sheet].forEach((e) => e.style.removeProperty('--in')); under.style.removeProperty('--cross'); hand.style.setProperty('--dealt', 1); run.draw(); queue.draw();
   }
   scrolled();
 }
