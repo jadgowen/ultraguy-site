@@ -68,6 +68,10 @@ section:nth-of-type(even)>.table{order:2}
 #takingturns h2{font:400 clamp(50px,5.8vw,84px)/.9 "Jersey 15",monospace;color:#ffb84a}
 #takingturns h2 span{display:block;color:#9ad8ff}
 .queue{position:absolute;left:0;bottom:0;width:100%;height:159px;display:block;cursor:pointer;image-rendering:pixelated;touch-action:manipulation}
+#holdtheline{background:#f1e8d3;color:#11182a;--b:#11182a;--t:#fff4dc;padding-bottom:calc(clamp(48px,7vw,104px) + 150px)}
+#holdtheline h2{font:400 clamp(34px,3.9vw,58px)/1.02 "Arial Black",Kanit,sans-serif}
+#holdtheline h2 span{display:block}
+.line{position:absolute;left:0;bottom:0;width:100%;height:180px;display:block;cursor:pointer;touch-action:manipulation}
 
 /* The hand: Double Sided's own cards (its style.css), that turn over */
 .table{position:relative;aspect-ratio:16/10.4;container-type:inline-size;--ink:#0a0e20;--gold:#ffd23f;--orange:#f28c28;--paper:#f6efdc;--pencil:#5b5a68}

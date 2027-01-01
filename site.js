@@ -175,6 +175,78 @@ const queue = (() => {
   return { frame: (dt) => { if (on) { step(dt); draw(); } }, draw };
 })();
 
+// --- Hold The Line: the line runs the width of the page, and the machines rub it out as they go. Click or tap to put up a tower ---
+const held = (() => {
+  const cv = $('.line'), g = cv.getContext('2d'), H = 180, C = 176, STEP = 6, T = 124;
+  const art = new Image(); art.src = 'img/sprite-line.webp'; // (176 square: four towers, then four of each machine walking)
+  const KINDS = [{ foot: 0.79, v: 46, hp: 3 }, { foot: 0.91, v: 84, hp: 2 }, { foot: 1.02, v: 58, hp: 2 }, { foot: 0.97, v: 32, hp: 5 }], SIZE = 78;
+  const SHOT = ['#ff9326', '#58bfe8', '#f2c200', '#d8402a'];
+  const at = (x) => 148 + 3 * Math.sin(x / 47) + 2 * Math.sin(x / 17 + 1);
+  let W = 800, t = 0, next = 0.6, on = false, ink = [], foes = [], towers = [], shots = [], bits = [], zaps = [], kind = 2;
+  function size() {
+    const r = Math.min(2, devicePixelRatio || 1), was = W;
+    W = cv.clientWidth; cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
+    ink = Array(Math.ceil(W / STEP) + 1).fill(1);
+    if (!towers.length) towers = [{ x: W * 0.44, k: 0 }, { x: W * 0.72, k: 1 }].map((w) => ({ ...w, cool: 0.5, pop: 1, flip: 1 }));
+    else for (const w of towers) w.x *= W / was;
+    draw();
+  }
+  function build(x) {
+    const near = towers.find((w) => Math.abs(w.x - x) < 62);
+    if (near) { near.k = (near.k + 1) % 4; near.pop = 0; } else {
+      towers.push({ x, k: kind, cool: 0.2, pop: 0, flip: 1 }); kind = (kind + 1) % 4;
+      if (towers.length > Math.max(3, Math.floor(W / 230))) towers.shift();
+    }
+  }
+  function hurt(f, n, c) {
+    f.hp -= n; f.hit = 0.12;
+    for (let i = 0; i < 4; i++) bits.push({ x: f.x, y: f.y - 30, vx: Math.random() * 160 - 80, vy: -Math.random() * 130, c, s: 3, life: 0.4 });
+    if (f.hp > 0 || f.gone) return;
+    f.gone = true;
+    for (let i = 0; i < 16; i++) bits.push({ x: f.x, y: f.y - 30, vx: Math.random() * 260 - 130, vy: -40 - Math.random() * 200, c: ['#ffc93c', '#ff9326', '#8a93a8', '#d8402a'][i % 4], s: 4 + Math.random() * 4, life: 0.8 });
+  }
+  function step(dt) {
+    t += dt; next -= dt;
+    if (next < 0) { next = 1.3 + Math.random() * 1.5; const k = [0, 0, 1, 2, 3][Math.floor(Math.random() * 5)]; foes.push({ k, x: -40, y: 148, hp: KINDS[k].hp, ice: 0, hit: 0, n: Math.random() * 4 }); }
+    for (const f of foes) {
+      f.ice -= dt; f.hit -= dt; const v = KINDS[f.k].v * (f.ice > 0 ? 0.45 : 1); f.x += v * dt; f.n += (v * dt) / 9; f.y = at(f.x) - (f.k === 2 ? 30 + 4 * Math.sin(t * 4 + f.x / 40) : 0);
+      for (let i = Math.floor((f.x - 14) / STEP); i <= (f.x + 10) / STEP; i++) if (i >= 0 && i < ink.length && f.k !== 2) { if (ink[i] > 0.3 && Math.random() < 0.5) bits.push({ x: i * STEP, y: 148, vx: -30 - Math.random() * 40, vy: -Math.random() * 60, c: '#ff9326', s: 3, life: 0.5 }); ink[i] = -0.6; }
+    }
+    for (let i = 0; i < ink.length; i++) ink[i] = Math.min(1, ink[i] + dt * 0.45);
+    for (const w of towers) {
+      w.pop = Math.min(1, w.pop + dt * 5); w.cool -= dt;
+      if (w.cool > 0) continue;
+      const f = foes.filter((q) => q.x > 10 && Math.abs(q.x - w.x) < 270).sort((a, b) => b.x - a.x)[0];
+      if (!f) continue;
+      w.flip = f.x > w.x ? -1 : 1; w.cool = [0.34, 0.8, 0.95, 1][w.k];
+      const top = { x: w.x - (w.k ? 0 : 50 * w.flip), y: at(w.x) - [66, 84, 104, 92][w.k] };
+      if (w.k === 2) { zaps.push({ a: top, b: f, life: 0.16 }); hurt(f, 1.5, SHOT[2]); } else shots.push({ ...top, x0: top.x, y0: top.y, f, k: w.k, t: 0, d: Math.max(0.12, Math.abs(f.x - top.x) / [620, 480, 1, 300][w.k]) });
+    }
+    for (const s of shots) {
+      s.t += dt; const p = Math.min(1, s.t / s.d); s.x = s.x0 + (s.f.x - s.x0) * p; s.y = s.y0 + (s.f.y - 32 - s.y0) * p - (s.k === 3 ? Math.sin(p * Math.PI) * 50 : 0);
+      if (p === 1) { s.gone = true; if (!s.f.gone) { hurt(s.f, [0.7, 0.8, 1, 2][s.k], SHOT[s.k]); if (s.k === 1) s.f.ice = 1.8; } }
+    }
+    for (const b of bits) { b.x += b.vx * dt; b.y = Math.min(150, b.y + b.vy * dt); b.vy += 420 * dt; b.life -= dt; }
+    for (const z of zaps) z.life -= dt;
+    foes = foes.filter((f) => !f.gone && f.x < W + 50); shots = shots.filter((s) => !s.gone); bits = bits.filter((b) => b.life > 0); zaps = zaps.filter((z) => z.life > 0);
+  }
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    for (const w of towers) { const k = T * (0.5 + 0.5 * w.pop); g.save(); g.translate(w.x, at(w.x) + 4); g.scale(w.flip, 1); g.drawImage(art, w.k * C, 0, C, C, -k / 2, -k * 0.97, k, k); g.restore(); }
+    // what's left of the line
+    g.strokeStyle = '#ff8a1a'; g.lineCap = 'round';
+    for (let i = 0; i < ink.length - 1; i++) if (ink[i] > 0.04) { g.lineWidth = 9 * ink[i]; g.beginPath(); g.moveTo(i * STEP, at(i * STEP)); g.lineTo((i + 1) * STEP, at((i + 1) * STEP)); g.stroke(); }
+    for (const f of foes) { const n = moving ? Math.floor(f.n) % 4 : 0; g.globalAlpha = f.hit > 0 ? 0.55 : 1; g.drawImage(art, n * C, (f.k + 1) * C, C, C, f.x - SIZE / 2, f.y - SIZE * KINDS[f.k].foot, SIZE, SIZE); g.globalAlpha = 1; }
+    for (const z of zaps) { g.strokeStyle = SHOT[2]; g.lineWidth = 3; g.beginPath(); g.moveTo(z.a.x, z.a.y); for (let i = 1; i < 6; i++) g.lineTo(z.a.x + ((z.b.x - z.a.x) * i) / 6 + Math.random() * 16 - 8, z.a.y + ((z.b.y - 32 - z.a.y) * i) / 6 + Math.random() * 16 - 8); g.lineTo(z.b.x, z.b.y - 32); g.stroke(); }
+    for (const s of shots) { g.fillStyle = SHOT[s.k]; g.beginPath(); g.ellipse(s.x, s.y, s.k === 3 ? 9 : 7, s.k === 3 ? 4 : 3.5, s.k === 3 ? s.t * 14 : 0, 0, 7); g.fill(); }
+    for (const b of bits) { g.fillStyle = b.c; g.fillRect(b.x, b.y, b.s, b.s); }
+  }
+  cv.addEventListener('pointerdown', (e) => { build(e.clientX - cv.getBoundingClientRect().left); if (!moving) { towers.forEach((w) => { w.pop = 1; }); draw(); } });
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(cv);
+  addEventListener('resize', () => { if (cv.clientWidth !== W) size(); }); art.onload = size; size();
+  return { frame: (dt) => { if (on) { step(dt); draw(); } }, draw };
+})();
+
 // --- All of it, a frame at a time ---
 let last = 0, asked = 0;
 function frame(now) {
@@ -183,6 +255,7 @@ function frame(now) {
   if (scrollY < header.offsetHeight) drawCity(now, dt);
   run.frame(dt);
   queue.frame(dt);
+  held.frame(dt);
   drawInk(dt);
   if (moving) asked = requestAnimationFrame(frame);
 }
@@ -192,7 +265,7 @@ function setMoving(on) {
   root.classList.toggle('live', on);
   motion.textContent = on ? 'Pause motion' : 'Play motion';
   if (on) { last = performance.now(); if (!asked) asked = requestAnimationFrame(frame); if (!dealt) hand.style.setProperty('--dealt', 0); } else {
-    [trailer, sheet].forEach((e) => e.style.removeProperty('--in')); under.style.removeProperty('--cross'); hand.style.setProperty('--dealt', 1); run.draw(); queue.draw();
+    [trailer, sheet].forEach((e) => e.style.removeProperty('--in')); under.style.removeProperty('--cross'); hand.style.setProperty('--dealt', 1); run.draw(); queue.draw(); held.draw();
   }
   scrolled();
 }
